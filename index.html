@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cory Hamm Development | AI Automation & Development</title>
+    <meta name="description" content="AI automation specialist focused on workflow automation, data scraping, and generative AI solutions.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a192f;
+            --bg-secondary: #112240;
+            --text-primary: #ccd6f6;
+            --text-secondary: #8892b0;
+            --accent: #64ffda;
+            --accent-hover: #52e4c8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header/Nav */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            backdrop-filter: blur(10px);
+            background-color: rgba(10, 25, 47, 0.85);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .hero-content .subtitle {
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            color: var(--text-secondary);
+            max-width: 540px;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: rgba(100, 255, 218, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+            margin-top: 10px;
+        }
+
+        /* Featured Project */
+        .featured-project {
+            background-color: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 60px;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .featured-project:hover {
+            transform: translateY(-5px);
+        }
+
+        .featured-project h3 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .featured-project p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            padding: 5px 15px;
+            background-color: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .skill-item {
+            color: var(--text-secondary);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .skill-item::before {
+            content: '▹';
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content p {
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border: 1px solid var(--text-secondary);
+            border-radius: 4px;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links a {
+                margin-left: 15px;
+                font-size: 0.85rem;
+            }
+
+            .featured-project {
+                padding: 30px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">CH</a>
+            <div class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Cory Hamm Development</h1>
+                    <p class="subtitle">Building intelligent automation solutions</p>
+                    <p>Specializing in AI-powered workflow automation, data scraping, and generative AI solutions to streamline business operations and unlock new possibilities.</p>
+                    <a href="#projects" class="cta-button">View My Work</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title">Featured Project</h2>
+                
+                <div class="featured-project">
+                    <h3>AI Meal Prep Automation</h3>
+                    <p>An intelligent meal planning and grocery automation system that leverages AI to generate personalized meal plans, automatically create shopping lists, and integrate with grocery delivery platforms for seamless ordering.</p>
+                    <p>This project demonstrates the power of combining generative AI with workflow automation to solve everyday problems. The system analyzes dietary preferences, nutritional requirements, and available ingredients to create optimized meal plans while automating the entire grocery shopping process.</p>
+                    <div class="project-tags">
+                        <span class="tag">Workflow Automation</span>
+                        <span class="tag">Generative AI</span>
+                        <span class="tag">API Integration</span>
+                        <span class="tag">Data Processing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">About</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>I'm an AI automation specialist passionate about building intelligent systems that solve real-world problems. My work focuses on connecting cutting-edge AI capabilities with practical business applications.</p>
+                        <p style="margin-top: 20px;">With expertise in workflow automation and data engineering, I help businesses leverage AI to streamline operations, extract insights from data, and create innovative solutions that drive growth.</p>
+                        
+                        <div class="skills-list">
+                            <div class="skill-item">Workflow Automation</div>
+                            <div class="skill-item">Generative AI</div>
+                            <div class="skill-item">Data Scraping</div>
+                            <div class="skill-item">API Integration</div>
+                            <div class="skill-item">Marketing Automation</div>
+                            <div class="skill-item">Process Optimization</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-content">
+                    <p>I'm always interested in discussing new projects, automation opportunities, or ways AI can solve complex problems. Feel free to reach out!</p>
+                    <div class="contact-links">
+                        <a href="mailto:jiujitsuholic85@gmail.com" class="contact-link">
+                            <span>📧</span>
+                            <span>Email</span>
+                        </a>
+                        <a href="https://github.com/coryhamm" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <span>💻</span>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Cory Hamm Development. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
